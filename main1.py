@@ -53,8 +53,9 @@ todays_log = [test_entry1, test_entry2, test_entry3]
 def total_calories_for_day (log_list):
     total = 0
     for item in log_list:
-        total = total + calculate_calories(item)
-        print(calculate_calories(item))
+        calories = calculate_calories(item)
+        total = total + calories
+        print(calories)
     return total
 
 day_total = total_calories_for_day(todays_log)
@@ -63,7 +64,6 @@ print(day_total)
 # Make it interactive (basic terminal input)
 
 food_name= input("enter food name")
-#quantity = input("input quantity")
 print(food_name)
 while food_name != "quit": #while loop that runs until i enter 'quit'
     found_food = find_food_by_name(food_name) #allows function to be recognised as
@@ -72,6 +72,8 @@ while food_name != "quit": #while loop that runs until i enter 'quit'
     if found_food:
         new_entry = LogEntry(found_food, quantity, "2026-08-03")
         todays_log.append(new_entry)
+        current_total = total_calories_for_day(todays_log)
+        print(current_total)
         #print(todays_log)
     else:
         print("no food found")
@@ -84,3 +86,6 @@ for entry in todays_log:
 
 for entry in todays_log:
     print(type(entry))
+
+
+
